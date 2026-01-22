@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ERP - Produkcja Soków</title>
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+  <h1>ERP - Juice Production</h1>
+
+  <section id="auth-section">
+    <h2>Sign in</h2>
+    <h1>Dane logowania na potrzeby projektu: login: admin hasło: admin</h1>
+    <input type="text" id="login-username" placeholder="Nazwa użytkownika">
+    <input type="password" id="login-password" placeholder="Hasło">
+    <button id="login-btn">Login</button>
+  </section>
+
+  <section id="warehouse-section" style="display:none;">
+    <h2>Magazyn Materiałów</h2>
+    <ul id="warehouse-list"></ul>
+    
+    <hr>
+    <h3>Ręczne zamówienie materiałów</h3>
+    <p>Wybierz materiał i określ ilość, którą chcesz sprowadzić do magazynu:</p>
+    <select id="add-qty-material-select"></select>
+    <input type="number" id="add-qty-material-amount" placeholder="Ilość" min="1" value="1">
+    <button id="add-qty-material-btn">Złóż zamówienie</button>
+    <br><br>
+    <button id="reset-warehouse-btn" >Przywróć ustawienia fabryczne magazynu</button>
+  </section>
+
+  <section id="production-section" style="display:none;">
+    <h2>Produkcja soków</h2>
+    <label>Wybierz produkt:</label>
+    <select id="juice-type"></select>
+    <input type="number" id="juice-amount" placeholder="Ile sztuk wyprodukować?" min="1">
+    <button id="produce-btn">Produkuj</button>
+    <p id="production-message"></p>
+  </section>
+
+  <section id="ready-section" style="display:none;">
+    <h2>Gotowe do wysyłki (Magazyn wyrobów)</h2>
+    <ul id="ready-list"></ul>
+  </section>
+
+  <section id="purchase-orders-section" style="display:none;">
+    <h2>Zamówienia materiałów w toku</h2>
+    <ul id="purchase-orders-list"></ul>
+    <button id="receive-orders-btn">Odbierz dostawę materiałów</button>
+  </section>
+
+  <section id="shipping-section" style="display:none;">
+    <h2>Wysyłka gotowych produktów</h2>
+
+    <label>Sklep docelowy:</label><br>
+    <select id="shop-select">
+      <option value="">-- wybierz sklep --</option>
+      <option value="Lidl">Lidl</option>
+      <option value="Żabka">Żabka</option>
+      <option value="Biedronka">Biedronka</option>
+      <option value="Dino">Dino</option>
+      <option value="Auchan">Auchan</option>
+    </select>
+    <br><br>
+
+    <label>Produkt:</label><br>
+    <select id="shipping-product-select"></select>
+    <input type="number" id="shipping-amount" value="1" min="1" style="width: 60px;">
+    <button id="add-to-shipping-cart-btn">Dodaj do koszyka</button>
+
+    <h3>Aktualne zamówienie (koszyk)</h3>
+    <ul id="shipping-cart"></ul>
+
+    <button id="ship-products-btn">Wyślij zamówienie do sklepu</button>
+  </section>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
